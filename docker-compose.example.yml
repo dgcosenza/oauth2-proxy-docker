@@ -1,0 +1,38 @@
+services:
+  oauth2-proxy:
+    image: dgcosenza/oauth2-proxy:latest
+    container_name: oauth2-proxy
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:uid=1000,gid=1000
+    ports:
+      - "127.0.0.1:4180:4180"
+    environment:
+      TZ: "Etc/UTC"
+      OAUTH2_PROXY_PROVIDER: "oidc"
+      OAUTH2_PROXY_OIDC_ISSUER_URL: "https://idp.example.com"
+      OAUTH2_PROXY_CLIENT_ID: "oauth2-proxy"
+      OAUTH2_PROXY_CLIENT_SECRET_FILE: "/run/secrets/oauth2_proxy_client_secret"
+      OAUTH2_PROXY_COOKIE_SECRET_FILE: "/run/secrets/oauth2_proxy_cookie_secret"
+      OAUTH2_PROXY_EMAIL_DOMAINS: "*"
+      OAUTH2_PROXY_UPSTREAMS: "http://127.0.0.1:8080"
+      OAUTH2_PROXY_HTTP_ADDRESS: "0.0.0.0:4180"
+    secrets:
+      - oauth2_proxy_client_secret
+      - oauth2_proxy_cookie_secret
+    volumes:
+      - oauth2_proxy_config:/config
+
+secrets:
+  oauth2_proxy_client_secret:
+    file: ./secrets/oauth2_proxy_client_secret.txt
+  oauth2_proxy_cookie_secret:
+    file: ./secrets/oauth2_proxy_cookie_secret.txt
+
+volumes:
+  oauth2_proxy_config:
