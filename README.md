@@ -47,8 +47,12 @@ A hardened, rootless, read-only-rootfs **OAuth2 Proxy** identity-aware reverse p
 | OAuth2 Proxy | `7.15.6` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
+| Uncompressed size (per arch) | `amd64: 48.3 MB, arm64: 150.0 MB` |
+| Last verified build (UTC) | `2026-11-29` |
+| Published multi-arch digest | `dgcosenza/oauth2-proxy@sha256:d70d7a0e445049488087f6a3138131437e380418d227a7adca52669da828edf0` |
+| GHCR mirror | `ghcr.io/dgcosenza/oauth2-proxy@sha256:d70d7a0e445049488087f6a3138131437e380418d227a7adca52669da828edf0` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (15 upstream-unfixed) |
 <!-- versions:end -->
 
 ## Supported Tags
