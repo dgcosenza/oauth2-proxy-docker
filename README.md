@@ -33,7 +33,7 @@ A hardened, rootless, read-only-rootfs **OAuth2 Proxy** identity-aware reverse p
 
 - **Docker Hub:** [`dgcosenza/oauth2-proxy`](https://hub.docker.com/r/dgcosenza/oauth2-proxy)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/oauth2-proxy`](https://github.com/dgcosenza/oauth2-proxy-docker/pkgs/container/oauth2-proxy) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/oauth2-proxy`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/oauth2-proxy`](https://gitlab.com/dgcosenza/containers/container_registry/13089834) (identical signed digest)
 - **Source Repository:** [`dgcosenza/oauth2-proxy-docker`](https://github.com/dgcosenza/oauth2-proxy-docker)
 
 ## Overview
@@ -58,6 +58,8 @@ A hardened, rootless, read-only-rootfs **OAuth2 Proxy** identity-aware reverse p
 <!-- versions:end -->
 
 ## Supported Tags
+
+Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/oauth2-proxy`), **GHCR** (`ghcr.io/dgcosenza/oauth2-proxy`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/oauth2-proxy`).
 
 | Tag | Policy | Description |
 | --- | --- | --- |
@@ -174,6 +176,8 @@ cosign verify \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   ghcr.io/dgcosenza/oauth2-proxy:latest
 
+# Identical signed digests are also verifiable on Docker Hub (dgcosenza/oauth2-proxy:latest) and GitLab (registry.gitlab.com/dgcosenza/containers/oauth2-proxy:latest)
+
 gh attestation verify oci://ghcr.io/dgcosenza/oauth2-proxy:latest --owner dgcosenza
 ```
 
@@ -192,7 +196,7 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/oauth2-proxy:loca
 
 ## Update Policy
 
-[`.github/workflows/daily.yml`](https://github.com/dgcosenza/oauth2-proxy-docker/blob/main/.github/workflows/daily.yml) runs daily at **42 5 UTC** with `--no-cache`: refreshes the `debian:13.8-slim` digest and OS security patches, runs smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`, publishes identical Cosign-signed SLSA L3 digests to Docker Hub, GHCR, and GitLab Container Registry, creates a signed GitHub Release, syncs docs & Docker Hub overview, and manages a single `ci-failure` issue.
+[`.github/workflows/daily.yml`](https://github.com/dgcosenza/oauth2-proxy-docker/blob/main/.github/workflows/daily.yml) runs daily at **05:42 UTC** with `--no-cache`: refreshes the `debian:13.8-slim` digest and OS security patches, runs smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`, publishes identical Cosign-signed SLSA L3 digests to Docker Hub, GHCR, and GitLab Container Registry, creates a signed GitHub Release, syncs docs & Docker Hub overview, and manages a single `ci-failure` issue.
 
 ## Design Decisions
 
