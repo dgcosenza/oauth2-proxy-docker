@@ -20,26 +20,13 @@ RUN git clone --depth 1 --branch "v${OAUTH2_PROXY_VERSION}" https://github.com/o
         -o /out/oauth2-proxy . \
     && touch /out/jwt_signing_key.pem
 
-FROM ${DEBIAN_BASE} AS runtime
+FROM ${DEBIAN_BASE} AS runtime-root
 
 ARG OAUTH2_PROXY_VERSION
 ARG BUILD_DATE=unknown
 ARG IMAGE_REVISION=""
 ARG IMAGE_SOURCE="https://github.com/dgcosenza/oauth2-proxy-docker"
 ARG DEBIAN_FRONTEND=noninteractive
-
-LABEL org.opencontainers.image.title="OAuth2 Proxy Reverse Proxy (Debian 13)" \
-      org.opencontainers.image.description="Hardened, rootless source-built multi-arch OAuth2 Proxy identity-aware reverse proxy on Debian 13 (trixie-slim) with 0 fixable CVEs, maintained by Daniel G. Cosenza from FNX Labs." \
-      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/oauth2-proxy" \
-      org.opencontainers.image.source="${IMAGE_SOURCE}" \
-      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
-      org.opencontainers.image.version="${OAUTH2_PROXY_VERSION}" \
-      org.opencontainers.image.revision="${IMAGE_REVISION}" \
-      org.opencontainers.image.created="${BUILD_DATE}" \
-      org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
-      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
-      io.github.dgcosenza.oauth2-proxy.upstream_version="${OAUTH2_PROXY_VERSION}"
 
 RUN apt-get update \
     && apt-get -y upgrade \
@@ -60,6 +47,19 @@ COPY --from=builder --chown=1000:1000 /out/jwt_signing_key.pem /etc/ssl/private/
 COPY --chmod=0755 scripts/entrypoint.sh /usr/local/bin/oauth2-proxy-entrypoint
 COPY --chmod=0755 scripts/healthcheck.sh /usr/local/bin/oauth2-proxy-healthcheck
 
+# ---- Final stage: flattened rootfs (zero base-upgrade waste in Dive) ----
+FROM scratch AS runtime
+
+ARG OAUTH2_PROXY_VERSION
+ARG BUILD_DATE=unknown
+ARG IMAGE_REVISION=""
+ARG IMAGE_SOURCE="https://github.com/dgcosenza/oauth2-proxy-docker"
+
+# hadolint ignore=DL3067
+COPY --from=runtime-root / /
+
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
 ENV TZ=Etc/UTC \
     OAUTH2_PROXY_HTTP_ADDRESS=0.0.0.0:4180 \
     OAUTH2_PROXY_PING_PATH=/ping
@@ -74,3 +74,16 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
     CMD ["/usr/local/bin/oauth2-proxy-healthcheck"]
 
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/oauth2-proxy-entrypoint"]
+
+LABEL org.opencontainers.image.title="OAuth2 Proxy Reverse Proxy (Debian 13)" \
+      org.opencontainers.image.description="Hardened, rootless source-built multi-arch OAuth2 Proxy identity-aware reverse proxy on Debian 13 (trixie-slim) with 0 fixable CVEs, maintained by Daniel G. Cosenza from FNX Labs." \
+      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/oauth2-proxy" \
+      org.opencontainers.image.source="${IMAGE_SOURCE}" \
+      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
+      org.opencontainers.image.version="${OAUTH2_PROXY_VERSION}" \
+      org.opencontainers.image.revision="${IMAGE_REVISION}" \
+      org.opencontainers.image.created="${BUILD_DATE}" \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
+      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
+      io.github.dgcosenza.oauth2-proxy.upstream_version="${OAUTH2_PROXY_VERSION}"
