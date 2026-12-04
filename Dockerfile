@@ -13,7 +13,7 @@ WORKDIR /src
 
 # hadolint ignore=DL3062
 RUN git clone --depth 1 --branch "v${OAUTH2_PROXY_VERSION}" https://github.com/oauth2-proxy/oauth2-proxy.git /src \
-    && go get golang.org/x/crypto@latest golang.org/x/net@latest golang.org/x/sys@latest \
+    && go get golang.org/x/crypto@v0.59.1-0.20261202032733-168022f7de66 golang.org/x/net@v0.63.1-0.20261130221642-b0d03812f6bf golang.org/x/sys@v0.50.1-0.20261202160119-705e4ffdf943 \
     && go mod tidy \
     && CGO_ENABLED=0 go build -trimpath \
         -ldflags="-s -w -X github.com/oauth2-proxy/oauth2-proxy/v7/pkg/version.VERSION=v${OAUTH2_PROXY_VERSION}" \
