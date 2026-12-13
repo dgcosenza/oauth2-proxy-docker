@@ -8,7 +8,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-docker run --rm "$IMAGE" --version | grep -q "oauth2-proxy"
+docker run --rm "$IMAGE" --version | grep "oauth2-proxy" >/dev/null
 
 docker run -d --name "$CTR" \
   --read-only --tmpfs /tmp:uid=1000,gid=1000 \
