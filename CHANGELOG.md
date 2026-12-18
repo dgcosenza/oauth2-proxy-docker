@@ -5,6 +5,17 @@ Maintainer: **Daniel G. Cosenza from FNX Labs**.
 
 <!-- changelog:auto -->
 
+## [7.15.6] — 2026-12-18
+
+### Automated Daily Build
+- Verified components: OAuth2 Proxy `7.15.6`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream status: no new upstream release since previous build; refreshed base OS and dependencies.
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (16 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/oauth2-proxy@sha256:b21e3eeb80688735d80e4a0aa6087a325f3ff55be82adc2a1c170df2da8bc001` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [7.15.6] — 2026-12-17
 
 ### Automated Daily Build
