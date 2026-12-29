@@ -52,9 +52,9 @@ A hardened, rootless, read-only-rootfs **OAuth2 Proxy** identity-aware reverse p
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 47.8 MB, arm64: 145.1 MB` |
 | Last verified build (UTC) | `2026-12-29` |
-| Published multi-arch digest | `dgcosenza/oauth2-proxy@sha256:1d9b726c5a182cf474cdbd667f7c473ab5127e664a3aa2fe5f6b01a26c90bc8a` |
-| GHCR mirror | `ghcr.io/dgcosenza/oauth2-proxy@sha256:1d9b726c5a182cf474cdbd667f7c473ab5127e664a3aa2fe5f6b01a26c90bc8a` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/oauth2-proxy@sha256:1d9b726c5a182cf474cdbd667f7c473ab5127e664a3aa2fe5f6b01a26c90bc8a` |
+| Published multi-arch digest | `dgcosenza/oauth2-proxy@sha256:bcc22060b65ea109014380701f78237498532011a3aa1ef15523038cfb22a433` |
+| GHCR mirror | `ghcr.io/dgcosenza/oauth2-proxy@sha256:bcc22060b65ea109014380701f78237498532011a3aa1ef15523038cfb22a433` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/oauth2-proxy@sha256:bcc22060b65ea109014380701f78237498532011a3aa1ef15523038cfb22a433` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (21 upstream-unfixed) |
 <!-- versions:end -->
