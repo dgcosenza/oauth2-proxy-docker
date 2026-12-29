@@ -51,10 +51,10 @@ A hardened, rootless, read-only-rootfs **OAuth2 Proxy** identity-aware reverse p
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 47.8 MB, arm64: 145.1 MB` |
-| Last verified build (UTC) | `2026-12-27` |
-| Published multi-arch digest | `dgcosenza/oauth2-proxy@sha256:a8123aeb3461534c882cfa2f2943af010a6c50b5aebda06627a795c247b1240d` |
-| GHCR mirror | `ghcr.io/dgcosenza/oauth2-proxy@sha256:a8123aeb3461534c882cfa2f2943af010a6c50b5aebda06627a795c247b1240d` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/oauth2-proxy@sha256:a8123aeb3461534c882cfa2f2943af010a6c50b5aebda06627a795c247b1240d` |
+| Last verified build (UTC) | `2026-12-29` |
+| Published multi-arch digest | `dgcosenza/oauth2-proxy@sha256:d7524807d34421bfb942b30899d087f67cf19a1a5eade0c52725fe26fef82fd1` |
+| GHCR mirror | `ghcr.io/dgcosenza/oauth2-proxy@sha256:d7524807d34421bfb942b30899d087f67cf19a1a5eade0c52725fe26fef82fd1` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/oauth2-proxy@sha256:d7524807d34421bfb942b30899d087f67cf19a1a5eade0c52725fe26fef82fd1` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (21 upstream-unfixed) |
 <!-- versions:end -->
