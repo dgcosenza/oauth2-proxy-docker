@@ -8,11 +8,22 @@ FROM ${GO_BASE} AS builder
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
+ARG TARGETARCH
 ARG OAUTH2_PROXY_VERSION
 WORKDIR /src
 
 # hadolint ignore=DL3062
-RUN git clone --depth 1 --branch "v${OAUTH2_PROXY_VERSION}" https://github.com/oauth2-proxy/oauth2-proxy.git /src \
+RUN expected_arch="${TARGETARCH:-}"; \
+    case "${expected_arch}" in \
+        386) expected_arch="i386" ;; \
+        arm) expected_arch="armhf" ;; \
+    esac; \
+    actual_arch="$(dpkg --print-architecture)"; \
+    if [ -n "${expected_arch}" ] && [ "${actual_arch}" != "${expected_arch}" ]; then \
+        echo "ERROR: stage architecture ${actual_arch} does not match TARGETARCH=${TARGETARCH:-}" >&2; \
+        exit 1; \
+    fi \
+    && git clone --depth 1 --branch "v${OAUTH2_PROXY_VERSION}" https://github.com/oauth2-proxy/oauth2-proxy.git /src \
     && go get golang.org/x/crypto@v0.60.0 golang.org/x/net@v0.64.0 golang.org/x/sys@v0.50.1-0.20261202160119-705e4ffdf943 \
     && go mod tidy \
     && CGO_ENABLED=0 go build -trimpath \
@@ -22,13 +33,24 @@ RUN git clone --depth 1 --branch "v${OAUTH2_PROXY_VERSION}" https://github.com/o
 
 FROM ${DEBIAN_BASE} AS runtime-root
 
+ARG TARGETARCH
 ARG OAUTH2_PROXY_VERSION
 ARG BUILD_DATE=unknown
 ARG IMAGE_REVISION=""
 ARG IMAGE_SOURCE="https://github.com/dgcosenza/oauth2-proxy-docker"
 ARG DEBIAN_FRONTEND=noninteractive
 
-RUN apt-get update \
+RUN expected_arch="${TARGETARCH:-}"; \
+    case "${expected_arch}" in \
+        386) expected_arch="i386" ;; \
+        arm) expected_arch="armhf" ;; \
+    esac; \
+    actual_arch="$(dpkg --print-architecture)"; \
+    if [ -n "${expected_arch}" ] && [ "${actual_arch}" != "${expected_arch}" ]; then \
+        echo "ERROR: stage architecture ${actual_arch} does not match TARGETARCH=${TARGETARCH:-}" >&2; \
+        exit 1; \
+    fi \
+    && apt-get update \
     && apt-get -y upgrade \
     && apt-get install -y --no-install-recommends \
         ca-certificates \
